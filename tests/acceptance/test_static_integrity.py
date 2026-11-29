@@ -4,16 +4,23 @@ import ast
 import json
 import re
 from pathlib import Path
+import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PRODUCTION_ROOTS = (REPO_ROOT / "pipeline", REPO_ROOT / "backend")
 DATASET_PATH = REPO_ROOT / "synthetic-ambient-fhir-25" / "synthetic-ambient-fhir-25.jsonl"
+import pytest
+
+requires_organizer_dataset = pytest.mark.skipif(
+    not DATASET_PATH.is_file(),
+    reason="Organizer dataset is local-only and not committed.",
+)
 
 
 def _production_files() -> list[Path]:
     return [path for root in PRODUCTION_ROOTS for path in root.rglob("*.py")]
 
-
+@requires_organizer_dataset
 def test_production_contains_no_organizer_record_ids() -> None:
     records = [json.loads(line) for line in DATASET_PATH.read_text().splitlines()]
     organizer_ids = {
@@ -28,7 +35,7 @@ def test_production_contains_no_organizer_record_ids() -> None:
     production = "\n".join(path.read_text() for path in _production_files())
     assert not sorted(identifier for identifier in organizer_ids if identifier in production)
 
-
+@requires_organizer_dataset
 def test_production_contains_no_copied_full_organizer_utterances() -> None:
     records = [json.loads(line) for line in DATASET_PATH.read_text().splitlines()]
     long_utterances = {
