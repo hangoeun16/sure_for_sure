@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-import pytest
 
+import pytest
 from evaluation.evaluate import evaluate
 
 ROOT = Path(__file__).resolve().parents[2]

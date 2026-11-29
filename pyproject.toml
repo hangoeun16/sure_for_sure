@@ -33,6 +33,7 @@ addopts = "-q"
 line-length = 100
 target-version = "py311"
 src = ["backend", "pipeline", "tools", "tests"]
+extend-exclude = ["legacy"]
 
 [tool.ruff.lint]
 select = ["B", "E", "F", "I", "UP"]
